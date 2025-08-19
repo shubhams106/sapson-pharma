@@ -1,12 +1,10 @@
 import { fetchHandler } from "./handlers/fetch";
 
 import ROUTES from "@/constants/routes";
-import { IAccount } from "@/database/account.model";
+// import { IAccount } from "@/database/account.model";
 import { IUser } from "@/database/user.model";
 
-
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3000/api";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
 
 export const api = {
   auth: {
@@ -41,25 +39,25 @@ export const api = {
     delete: (id: string) =>
       fetchHandler(`${API_BASE_URL}/users/${id}`, { method: "DELETE" }),
   },
-  accounts: {
-    getAll: () => fetchHandler(`${API_BASE_URL}/accounts`),
-    getById: (id: string) => fetchHandler(`${API_BASE_URL}/accounts/${id}`),
-    getByProvider: (providerAccountId: string) =>
-      fetchHandler(`${API_BASE_URL}/accounts/provider`, {
-        method: "POST",
-        body: JSON.stringify({ providerAccountId }),
-      }),
-    create: (accountData: Partial<IAccount>) =>
-      fetchHandler(`${API_BASE_URL}/accounts`, {
-        method: "POST",
-        body: JSON.stringify(accountData),
-      }),
-    update: (id: string, accountData: Partial<IAccount>) =>
-      fetchHandler(`${API_BASE_URL}/accounts/${id}`, {
-        method: "PUT",
-        body: JSON.stringify(accountData),
-      }),
-    delete: (id: string) =>
-      fetchHandler(`${API_BASE_URL}/accounts/${id}`, { method: "DELETE" }),
-  },
+  // accounts: {
+  //   getAll: () => fetchHandler(`${API_BASE_URL}/accounts`),
+  //   getById: (id: string) => fetchHandler(`${API_BASE_URL}/accounts/${id}`),
+  //   getByProvider: (providerAccountId: string) =>
+  //     fetchHandler(`${API_BASE_URL}/accounts/provider`, {
+  //       method: "POST",
+  //       body: JSON.stringify({ providerAccountId }),
+  //     }),
+  //   create: (accountData: Partial<IAccount>) =>
+  //     fetchHandler(`${API_BASE_URL}/accounts`, {
+  //       method: "POST",
+  //       body: JSON.stringify(accountData),
+  //     }),
+  //   update: (id: string, accountData: Partial<IAccount>) =>
+  //     fetchHandler(`${API_BASE_URL}/accounts/${id}`, {
+  //       method: "PUT",
+  //       body: JSON.stringify(accountData),
+  //     }),
+  //   delete: (id: string) =>
+  //     fetchHandler(`${API_BASE_URL}/accounts/${id}`, { method: "DELETE" }),
+  // },
 };
