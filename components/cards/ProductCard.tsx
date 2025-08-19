@@ -9,7 +9,7 @@ const ProductCard = ({
   product: { ProductName, ImageUrl, Mrp, Packing, Composition },
 }: Props) => {
   return (
-    <div className="card-wrapper w-full rounded-lg border-gray-200 p-4 shadow-sm overflow-hidden transition-shadow duration-200">
+    <div className="card-wrapper w-full h-[520px] rounded-lg border-gray-200 p-4 shadow-sm overflow-hidden transition-shadow duration-200">
       <Image
         src={ImageUrl}
         alt={ProductName}

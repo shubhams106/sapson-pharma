@@ -476,3 +476,137 @@ export const productsData = {
     ],
   },
 };
+
+export const bestSellingProducts: Product[] = [
+  {
+    _id: 1,
+    ProductName: "AEFEN-P",
+    ImageUrl: "/productImages/1.jpeg",
+    Mrp: 100,
+    Packing: `10 * 10`,
+    Description: "Pain reliever and fever reducer",
+    Category: "Tablet",
+    Composition: "Aceclofenac 100mg + Paracetamol 325mg",
+  },
+  {
+    _id: 2,
+    ProductName: "AEFEN-MR",
+    ImageUrl: "/productImages/2.jpeg",
+    Mrp: 150,
+    Packing: `10 * 10`,
+    Description: "Blood thinner and pain reliever",
+    Category: "Tablet",
+    Composition: "Aceclofenac 100mg + Paracetamol 325mg + Chlorozoxazoe 250mg",
+  },
+  {
+    _id: 3,
+    ProductName: "AEFEN-SP",
+    ImageUrl: "/productImages/3.jpeg",
+    Mrp: 150,
+    Packing: `10 * 10`,
+    Description: "Blood thinner and pain reliever",
+    Category: "Tablet",
+    Composition:
+      "Aceclofenac 100mg + Paracetamol 325mg + Serratiopeptidase 15mg",
+  },
+  {
+    _id: 4,
+    ProductName: "AZISAP-250",
+    ImageUrl: "/productImages/4.jpeg",
+    Mrp: 150,
+    Packing: `10 * 6`,
+    Description: "Blood thinner and pain reliever",
+    Category: "Tablet",
+    Composition: "Azithromycin 250mg",
+  },
+  {
+    _id: 5,
+    ProductName: "AZISAP-500",
+    ImageUrl: "/productImages/5.jpeg",
+    Mrp: 150,
+    Packing: `10 * 3`,
+    Description: "Blood thinner and pain reliever",
+    Category: "Tablet",
+    Composition: " Azithromycin 500mg ",
+  },
+  {
+    _id: 6,
+    ProductName: "CALCISON",
+    ImageUrl: "/productImages/6.jpeg",
+    Mrp: 150,
+    Packing: `10 * 3`,
+    Description: "Blood thinner and pain reliever",
+    Category: "Tablet",
+    Composition:
+      "Calcium Citrate 1000mg + Magnesium 100mg + Zinc 10mg + Vitamin D3 200 i.u.",
+  },
+  {
+    _id: 7,
+    ProductName: "Mercical",
+    ImageUrl: "/productImages/7.jpeg",
+    Mrp: 150,
+    Packing: `15 * 10`,
+    Description: "Blood thinner and pain reliever",
+    Category: "Tablet",
+    Composition: " Calcium Carbonate 1250mg + Vitamin D3 250 i.u.",
+  },
+  {
+    _id: 8,
+    ProductName: "DEFOSAP-6",
+    ImageUrl: "/productImages/8.jpg",
+    Mrp: 150,
+    Packing: `10 * 10`,
+    Description: "Blood thinner and pain reliever",
+    Category: "Tablet",
+    Composition: "Deflazacort 6mg",
+  },
+  {
+    _id: 9,
+    ProductName: "FEROSAP-XT",
+    ImageUrl: "/productImages/9.jpeg",
+    Mrp: 150,
+    Packing: `10 * 10`,
+    Description: "Blood thinner and pain reliever",
+    Category: "Tablet",
+    Composition: "Ferrous Ascorbate 100mg + Folic acid 1500mcg + Zinc 22.5mg",
+  },
+  {
+    _id: 10,
+    ProductName: "LEVOSAP-5",
+    ImageUrl: "/productImages/10.jpeg",
+    Mrp: 150,
+    Packing: 10 * 10,
+    Description: "Blood thinner and pain reliever",
+    Category: "Tablet",
+    Composition: "Levocetirizine 5mg",
+  },
+];
+
+export const aboutUsProducts = [
+  { title: "Tablets", points: ["Antibiotics", "Analgesics", "Antacids"] },
+  { title: "Capsules", points: ["Probiotics", "Vitamins", "Pain relief"] },
+  {
+    title: "Syrups",
+    points: ["Cough & Cold", "Digestive", "Pediatric range"],
+  },
+  {
+    title: "Injectables",
+    points: ["Cephalosporins", "IV Fluids", "Anesthetics"],
+  },
+  { title: "Ointments", points: ["Dermatology", "Pain gels", "Antifungal"] },
+  {
+    title: "Nutraceuticals",
+    points: ["Omega-3", "Multivitamins", "Minerals"],
+  },
+];
+
+export const companyDetails = {
+  name: "Sapson Pharma",
+  description:
+    "A trusted pharmaceutical company delivering quality medicines with a robust portfolio across therapeutic categories.",
+  phone: "+91 74044 10602",
+  email: "customercare@sapsonpharma.com",
+  gst: "GSTIN: 06CIPPA8674R1ZA",
+  address: "#15, Near Sugar Mill, Distt-Kurukshetra, haryana- 136135, India",
+  mapQuery: "Pune%20Maharashtra%20India",
+};

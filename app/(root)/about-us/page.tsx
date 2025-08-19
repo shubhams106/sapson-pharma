@@ -1,53 +1,26 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import GetQuoteBtn from "@/components/GetQuoteBtn";
+import { aboutUsProducts, companyDetails } from "@/constants/productData";
+import SlickSlider from "@/components/slider/Slider";
 
 const About = () => {
-  const company = {
-    name: "Sapson Pharma",
-    description:
-      "A trusted pharmaceutical company delivering quality medicines with a robust portfolio across therapeutic categories.",
-    phone: "+91 74044 10602",
-    email: "customercare@sapsonpharma.com",
-    gst: "GSTIN: 06CIPPA8674R1ZA",
-    address: "#15, Near Sugar Mill, Distt-Kurukshetra, haryana- 136135, India",
-    mapQuery: "Pune%20Maharashtra%20India",
-  };
-
-  const products = [
-    { title: "Tablets", points: ["Antibiotics", "Analgesics", "Antacids"] },
-    { title: "Capsules", points: ["Probiotics", "Vitamins", "Pain relief"] },
-    {
-      title: "Syrups",
-      points: ["Cough & Cold", "Digestive", "Pediatric range"],
-    },
-    {
-      title: "Injectables",
-      points: ["Cephalosporins", "IV Fluids", "Anesthetics"],
-    },
-    { title: "Ointments", points: ["Dermatology", "Pain gels", "Antifungal"] },
-    {
-      title: "Nutraceuticals",
-      points: ["Omega-3", "Multivitamins", "Minerals"],
-    },
-  ];
-
   return (
     <>
       <div className="">
+        <SlickSlider />
         <header className="bg-background">
           <section className="container py-16 sm:py-20">
             <h1 className="h1-bold text-dark400_light800">
               About Our Pharma Company
             </h1>
             <p className="mt-4 text-light400_light500 paragraph-semibold">
-              {company.description}
+              {companyDetails.description}
             </p>
             <div className="mt-6">
               <GetQuoteBtn />
             </div>
           </section>
         </header>
-
         <main>
           <section className="container py-12">
             <div className="grid gap-8 md:grid-cols-2">
@@ -105,7 +78,7 @@ const About = () => {
             </p>
 
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((p) => (
+              {aboutUsProducts.map((p) => (
                 <Card key={p.title} className="h-full">
                   <CardHeader>
                     <CardTitle>{p.title}</CardTitle>
@@ -129,12 +102,12 @@ const About = () => {
             <div className="mt-6 grid gap-8 grid-cols-1 lg:grid-cols-2">
               <div className="space-y-3 text-dark300_light700 body-medium">
                 <p className="h3-semibold text-dark100_light900">
-                  {company.name}
+                  {companyDetails.name}
                 </p>
-                <p>{company.address}</p>
-                <p>Phone: {company.phone}</p>
-                <p>Email: {company.email}</p>
-                <p>{company.gst}</p>
+                <p>{companyDetails.address}</p>
+                <p>Phone: {companyDetails.phone}</p>
+                <p>Email: {companyDetails.email}</p>
+                <p>{companyDetails.gst}</p>
               </div>
 
               <div className="overflow-hidden rounded-lg border">
