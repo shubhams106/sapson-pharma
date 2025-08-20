@@ -39,25 +39,25 @@ const About = () => {
               </article>
 
               <aside className="grid grid-cols-2 gap-4">
-                <div className="rounded-lg border bg-card p-6 text-card-foreground">
+                <div className="rounded-lg border p-6 ">
                   <p className="h1-bold text-dark500_light400">150+</p>
                   <p className="small-medium text-dark300_light900">
                     Product SKUs
                   </p>
                 </div>
-                <div className="rounded-lg border bg-card p-6 text-card-foreground">
+                <div className="rounded-lg border p-6 ">
                   <p className="h1-bold text-dark500_light400">50+</p>
                   <p className="small-medium text-dark300_light900">
                     Cities Served
                   </p>
                 </div>
-                <div className="rounded-lg border bg-card p-6 text-card-foreground">
+                <div className="rounded-lg border p-6 ">
                   <p className="h1-bold text-dark500_light400">10+</p>
                   <p className="small-medium text-dark300_light900">
                     Therapeutic Areas
                   </p>
                 </div>
-                <div className="rounded-lg border bg-card p-6 text-card-foreground">
+                <div className="rounded-lg border p-6 ">
                   <p className="h1-bold text-dark500_light400">ISO</p>
                   <p className="small-medium text-dark300_light900">
                     Quality Certified
