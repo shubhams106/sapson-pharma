@@ -7,7 +7,7 @@ const About = () => {
   return (
     <>
       <div className="">
-        <header className="bg-background">
+        <header className="">
           <section className="container py-16 sm:py-20">
             <h1 className="h1-bold text-dark400_light800">
               About Our Pharma Company

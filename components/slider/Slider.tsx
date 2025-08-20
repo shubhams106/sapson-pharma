@@ -9,7 +9,7 @@ import ProductCard from "../cards/ProductCard";
 import { bestSellingProducts } from "@/constants/productData";
 
 export default function SlickSlider() {
-  var settings = {
+  const settings = {
     dots: false,
     infinite: true,
     speed: 3000,
