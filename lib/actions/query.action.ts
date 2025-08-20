@@ -23,8 +23,9 @@ export async function createQuery(
 ): Promise<ActionResponse<Query>> {
   const h = await headers();
   const ip = h.get("x-forwarded-for") || "unknown";
+  const ua = h.get("user-agent") || "unknown";
 
-  const allowed = await rateLimit(ip);
+  const allowed = await rateLimit(ip, ua);
   if (!allowed) {
     return {
       success: false,
