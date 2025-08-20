@@ -1,7 +1,7 @@
 import { fetchHandler } from "./handlers/fetch";
 
 import ROUTES from "@/constants/routes";
-// import { IAccount } from "@/database/account.model";
+import { IAccount } from "@/database/account.model";
 import { IUser } from "@/database/user.model";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
