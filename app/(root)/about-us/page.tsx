@@ -7,7 +7,6 @@ const About = () => {
   return (
     <>
       <div className="">
-        <SlickSlider />
         <header className="bg-background">
           <section className="container py-16 sm:py-20">
             <h1 className="h1-bold text-dark400_light800">
@@ -67,6 +66,9 @@ const About = () => {
               </aside>
             </div>
           </section>
+          {/* <div className="">
+            <SlickSlider />
+          </div> */}
 
           <section className="container py-12">
             <h2 className="text-dark200_light900 h2-semibold">
