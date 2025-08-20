@@ -16,23 +16,23 @@ import Query, { IQuery, IQueryDoc } from "@/database/query.model";
 import sendMail from "../sendMail";
 import ExcelJS from "exceljs";
 import { auth } from "@/auth";
-import { headers } from "next/headers";
-import { rateLimit } from "../rateLimiter";
+// import { headers } from "next/headers";
+// import { rateLimit } from "../rateLimiter";
 export async function createQuery(
   params: IQuery
 ): Promise<ActionResponse<Query>> {
-  const h = await headers();
-  const ip = h.get("x-forwarded-for") || "unknown";
-  const ua = h.get("user-agent") || "unknown";
+  // const h = await headers();
+  // const ip = h.get("x-forwarded-for") || "unknown";
+  // const ua = h.get("user-agent") || "unknown";
 
-  const allowed = await rateLimit(ip, ua);
-  if (!allowed) {
-    return {
-      success: false,
-      status: 429,
-      error: { message: "Too many requests. Please try again later." },
-    };
-  }
+  // const allowed = await rateLimit(ip, ua);
+  // if (!allowed) {
+  //   return {
+  //     success: false,
+  //     status: 429,
+  //     error: { message: "Too many requests. Please try again later." },
+  //   };
+  // }
 
   const validationResult = await action({
     params,
