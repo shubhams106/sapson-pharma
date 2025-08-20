@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import GetQuoteBtn from "@/components/GetQuoteBtn";
 import { aboutUsProducts, companyDetails } from "@/constants/productData";
-import SlickSlider from "@/components/slider/Slider";
+// import SlickSlider from "@/components/slider/Slider";
 
 const About = () => {
   return (
