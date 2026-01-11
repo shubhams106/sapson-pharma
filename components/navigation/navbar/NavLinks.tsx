@@ -44,20 +44,21 @@ const NavLinks = ({
               isActive
                 ? "primary-gradient rounded-lg text-light-900"
                 : "text-dark300_light900",
-              "flex items-center justify-start gap-4 bg-transparent p-4"
+              "flex items-center justify-start gap-2 bg-transparent p-3"
             )}
           >
             <Image
               src={item.imgURL}
               alt={item.label}
-              width={20}
-              height={20}
+              width={16}
+              height={16}
               className={cn({ "invert-colors": !isActive })}
             />
             <p
               className={cn(
-                isActive ? "base-bold" : "base-medium",
-                !isMobileNav && "max-lg:hidden"
+                isActive ? "font-bold" : "font-medium",
+                !isMobileNav && "max-lg:hidden",
+                'text-sm md:text-md'
               )}
             >
               {item.label}

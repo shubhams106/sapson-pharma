@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import React from "react";
 import { Button } from "./ui/button";
 
-const GetQuoteBtn = () => {
+const GetQuoteBtn = ({ label = '' }: { label?: string }) => {
   const router = useRouter();
   return (
     <Button
@@ -11,7 +11,7 @@ const GetQuoteBtn = () => {
       className="primary-gradient"
       onClick={() => router.push("/ask-query")}
     >
-      Get Quote
+      {label ? label : 'Get Quote'}
     </Button>
   );
 };

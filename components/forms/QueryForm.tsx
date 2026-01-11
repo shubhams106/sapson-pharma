@@ -33,6 +33,7 @@ import ROUTES from "@/constants/routes";
 import { toast } from "@/hooks/use-toast";
 import { createQuery } from "@/lib/actions/query.action";
 import { AskQuerySchema } from "@/lib/validations";
+import { CustomRadioGroup } from "../ui/radio-group";
 
 // interface User {
 //   name: string;
@@ -186,10 +187,14 @@ const QueryForm = ({ session }: { session: any }) => {
                 <span className="text-primary-500">*</span>
               </FormLabel>
               <FormControl>
-                <Checkbox
-                  className="scale-150"
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
+                <CustomRadioGroup
+                  value={field.value ? 'yes' : 'no'}
+                  onChange={field.onChange}
+                  options={[
+                    { label: "Yes", value: "yes" },
+                    { label: "No", value: "no" },
+                  ]}
+                  name="availability"
                 />
               </FormControl>
               {/* <FormDescription className="body-regular text-light-500 mt-2.5">
@@ -211,10 +216,14 @@ const QueryForm = ({ session }: { session: any }) => {
                 <span className="text-primary-500">*</span>
               </FormLabel>
               <FormControl>
-                <Checkbox
-                  className="scale-150"
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
+                <CustomRadioGroup
+                  value={field.value ? 'yes' : 'no'}
+                  onChange={field.onChange}
+                  options={[
+                    { label: "Yes", value: "yes" },
+                    { label: "No", value: "no" },
+                  ]}
+                  name="availability"
                 />
               </FormControl>
 
@@ -233,10 +242,14 @@ const QueryForm = ({ session }: { session: any }) => {
                 <span className="text-primary-500">*</span>
               </FormLabel>
               <FormControl>
-                <Checkbox
-                  className="scale-150"
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
+                <CustomRadioGroup
+                  value={field.value ? 'yes' : 'no'}
+                  onChange={field.onChange}
+                  options={[
+                    { label: "Yes", value: "yes" },
+                    { label: "No", value: "no" },
+                  ]}
+                  name="availability"
                 />
               </FormControl>
 
@@ -251,7 +264,7 @@ const QueryForm = ({ session }: { session: any }) => {
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
               <FormLabel className="paragraph-semibold text-dark400_light800">
-                products <span className="text-primary-500">*</span>
+                Products <span className="text-primary-500">*</span>
               </FormLabel>
               <FormControl>
                 <div>

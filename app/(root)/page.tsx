@@ -30,36 +30,38 @@ const Home = async ({ searchParams }: SearchParams) => {
 
   return (
     <>
-      <section className="flex w-full flex-col-reverse justify-between gap-4 sm:flex-row sm:items-center">
-        <h1 className="h1-bold text-dark100_light900">All Products</h1>
+      <div className="mx-auto w-full max-w-5xl mt-8 px-6 sm:px-14">
+        <section className="flex w-full flex-col-reverse justify-between gap-4 sm:flex-row sm:items-center">
+          <h1 className="h1-bold text-dark100_light900">All Products</h1>
 
-        <Button
-          className="primary-gradient !text-light-900 min-h-[46px] px-4 py-3"
-          asChild
-        >
-          <Link href={ROUTES.ASK_QUERY}>Have a Query?</Link>
-        </Button>
-      </section>
-      <section className="mt-11">
-        <LocalSearch
-          route="/"
-          imgSrc="/icons/search.svg"
-          placeholder="Search products..."
-          otherClasses="flex-1"
-        />
-      </section>
-      <HomeFilter />
-      <div className="mt-10 grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {filteredProducts.map((product) => {
-          return (
-            <Link
-              key={product._id + product.ProductName}
-              href={`product/${product.ProductName}`}
-            >
-              <ProductCard product={product} />
-            </Link>
-          );
-        })}
+          <Button
+            className="primary-gradient !text-light-900 min-h-[46px] px-4 py-3"
+            asChild
+          >
+            <Link href={ROUTES.ASK_QUERY}>Have a Query?</Link>
+          </Button>
+        </section>
+        <section className="mt-11">
+          <LocalSearch
+            route="/"
+            imgSrc="/icons/search.svg"
+            placeholder="Search products..."
+            otherClasses="flex-1"
+          />
+        </section>
+        <HomeFilter />
+        <div className="mt-10 grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filteredProducts.map((product) => {
+            return (
+              <Link
+                key={product._id + product.ProductName}
+                href={`product/${product.ProductName}`}
+              >
+                <ProductCard product={product} />
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </>
   );
