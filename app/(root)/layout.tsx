@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 
 import LeftSidebar from "@/components/navigation/LeftSidebar";
 import Navbar from "@/components/navigation/navbar";
+import Footer from "@/components/navigation/Footer";
 
 const RootLayout = ({ children }: { children: ReactNode }) => {
   return (
@@ -14,6 +15,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => {
         </section>
         {/* <RightSidebar /> */}
       </div>
+      <Footer />
     </main>
   );
 };

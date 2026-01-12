@@ -6,6 +6,7 @@ import LocalSearch from "@/components/search/LocalSearch";
 import { Button } from "@/components/ui/button";
 import { productsData } from "@/constants/productData";
 import ROUTES from "@/constants/routes";
+import Image from "next/image";
 
 interface SearchParams {
   searchParams: Promise<{ [key: string]: string }>;
@@ -30,6 +31,15 @@ const Home = async ({ searchParams }: SearchParams) => {
 
   return (
     <>
+      <div className="relative h-[calc(100vh-80px)] w-full">
+        <Image
+          src="/images/ic_home.jpg"
+          alt="ask_query"
+          fill
+          priority
+          className="object-cover object-center"
+        />
+      </div>
       <div className="mx-auto w-full max-w-5xl mt-8 px-6 sm:px-14">
         <section className="flex w-full flex-col-reverse justify-between gap-4 sm:flex-row sm:items-center">
           <h1 className="h1-bold text-dark100_light900">All Products</h1>

@@ -9,7 +9,7 @@ const AskAQuestion = async () => {
 
   return (
     <>
-      <div className="relative h-[300px] w-full">
+      <div className="relative h-[calc(100vh-80px)] w-full">
         <Image
           src="/images/ic_ask_query.jpg"
           alt="ask_query"

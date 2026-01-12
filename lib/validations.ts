@@ -150,16 +150,19 @@ export const AskQuerySchema = z.object({
   .regex(/^\d{10}$/, { message: "Phone number must be exactly 10 digits" }),
 
   drug_license: z
-  .boolean()
-  .default(true),
+  .string().refine(val => val !== null, {
+  message: "Please select an option",
+}),
 
   gst: z
-  .boolean()
-  .default(true),
+  .string().refine(val => val !== null, {
+  message: "Please select an option",
+}),
 
   wholesaler: z
-  .boolean()
-  .default(true),
+  .string().refine(val => val !== null, {
+  message: "Please select an option",
+}),
 
     
     
