@@ -6,10 +6,10 @@ interface Props {
 }
 
 const ProductCard = ({
-  product: { ProductName, ImageUrl, Mrp, Packing, Composition },
+  product: { ProductName, ImageUrl, Packing, Composition },
 }: Props) => {
   return (
-    <div className="card-wrapper w-full h-full rounded-xl border-gray-200 p-2 shadow-sm overflow-hidden transition-shadow duration-200">
+    <div className="card-wrapper size-full rounded-xl border-gray-200 p-2 shadow-sm overflow-hidden transition-shadow duration-200">
       <Image
         src={ImageUrl}
         alt={ProductName}

@@ -8,7 +8,6 @@ import Theme from "./Theme";
 import { auth, signOut } from "@/auth";
 import UserAvatar from "@/components/UserAvatar";
 import NavLinks from "./NavLinks";
-import { SheetClose } from "@/components/ui/sheet";
 import ROUTES from "@/constants/routes";
 import { LogOut } from "lucide-react";
 import { Button } from "react-day-picker";

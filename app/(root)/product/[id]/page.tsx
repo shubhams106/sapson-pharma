@@ -70,9 +70,9 @@ const page = async ({ params }: ProductPageProps) => {
           </div>
           <div className="w-full">
             <span
-              className="text-green-700 text-sm bg-green-50 flex items-center gap-2 rounded-full px-2 py-1 max-content inline-block w-[max-content]"
+              className="text-green-700 text-sm bg-green-50 flex items-center gap-2 rounded-full px-2 py-1 max-content w-max"
             >
-              <Layers className="w-4 h-4" />
+              <Layers className="size-4" />
               {product.Category}
             </span>
             <h1 className="mt-1 mb-4 h1-bold text-dark200_light800">
@@ -100,13 +100,13 @@ const CardInfo = ({ Icon, label, value }: DetailItem) => {
              dark:hover:border-primary-400"
   >
     <div
-      className="flex h-11 w-11 items-center justify-center rounded-xl
-               bg-primary-100 dark:bg-primary/20
-               text-primary-500
-               transition-colors duration-300
-               group-hover:bg-primary/20 dark:group-hover:bg-primary/30"
+      className="flex size-11 items-center justify-center rounded-xl bg-primary-100
+               dark:bg-primary/20 text-primary-500
+               transition-colors
+               duration-300 group-hover:bg-primary/20
+               dark:group-hover:bg-primary/30"
     >
-      <Icon className="h-5 w-5" />
+      <Icon className="size-5" />
     </div>
 
     <div className="flex-1">
