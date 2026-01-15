@@ -6,16 +6,16 @@ interface Props {
 }
 
 const ProductCard = ({
-  product: { ProductName, ImageUrl, Mrp, Packing, Composition },
+  product: { ProductName, ImageUrl, Packing, Composition },
 }: Props) => {
   return (
-    <div className="card-wrapper w-full h-[520px] rounded-lg border-gray-200 p-4 shadow-sm overflow-hidden transition-shadow duration-200">
+    <div className="card-wrapper size-full rounded-xl border-gray-200 p-2 shadow-sm overflow-hidden transition-shadow duration-200">
       <Image
         src={ImageUrl}
         alt={ProductName}
         width={500}
         height={300}
-        className="rounded-t-[10px] object-cover"
+        className="rounded-xl object-cover h-[250px]"
       />
 
       <div className="mt-4 px-4 py-3 space-y-1">
@@ -23,10 +23,10 @@ const ProductCard = ({
           {ProductName}
         </h3>
 
-        <div className="text-dark400_light700 flex flex-col gap-2 paragraph-medium">
-          <p className="base-medium">MRP: ₹{Mrp}</p>
-          <p className="paragraph-regular">Packing: {Packing}</p>
-          <p className="paragraph-regular">Composition: {Composition}</p>
+        <div className="text-dark400_light700 flex flex-col paragraph-medium">
+          {/* <p className="base-medium">MRP: ₹{Mrp}</p> */}
+          <p className="text-sm font-normal">Packing: {Packing}</p>
+          <p className="text-sm font-normal">Composition: {Composition}</p>
         </div>
       </div>
     </div>

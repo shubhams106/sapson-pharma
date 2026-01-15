@@ -5,9 +5,8 @@ import React from "react";
 
 const page = () => {
   return (
-    <>
+    <div className="mx-auto w-full max-w-5xl mt-8 px-6 sm:px-14">
       <h1 className="h1-bold text-dark100_light900">All Products</h1>
-
       <div className="mt-9">
         {Object.entries(productsData).map(([category, { products }]) => (
           <div key={category} className="mb-10">
@@ -73,7 +72,7 @@ const page = () => {
           </div>
         ))}
       </div>
-    </>
+    </div>
   );
 };
 

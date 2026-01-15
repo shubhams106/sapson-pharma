@@ -9,7 +9,6 @@ import { z } from "zod";
 
 import TagCard from "../cards/TagCard";
 import { Button } from "../ui/button";
-import { Checkbox } from "../ui/checkbox";
 import {
   Form,
   FormControl,
@@ -33,6 +32,7 @@ import ROUTES from "@/constants/routes";
 import { toast } from "@/hooks/use-toast";
 import { createQuery } from "@/lib/actions/query.action";
 import { AskQuerySchema } from "@/lib/validations";
+import { CustomRadioGroup } from "../ui/radio-group";
 
 // interface User {
 //   name: string;
@@ -55,9 +55,9 @@ const QueryForm = ({ session }: { session: any }) => {
       name: session?.user?.name || "",
       email: session?.user?.email || "",
       phone: "",
-      drug_license: false,
-      gst: false,
-      wholesaler: false,
+      drug_license: '',
+      gst: '',
+      wholesaler: '',
       products: [],
       status: "pending",
       comment: "",
@@ -82,8 +82,13 @@ const QueryForm = ({ session }: { session: any }) => {
       // Ensure comment is not undefined before passing to createQuery
       const queryData = {
         ...data,
+        drug_license: Boolean(data.drug_license),
+        gst: Boolean(data.gst),
+        wholesaler: Boolean(data.wholesaler),
         comment: data.comment || "", // Provide empty string if comment is undefined
       };
+      console.log(queryData);
+
       const result = await createQuery(queryData);
 
       if (result.success) {
@@ -180,18 +185,24 @@ const QueryForm = ({ session }: { session: any }) => {
           control={form.control}
           name="drug_license"
           render={({ field }) => (
-            <FormItem className=" flex w-full items-center justify-between gap-5">
-              <FormLabel className="paragraph-semibold text-dark400_light800">
-                Do you have a drug license?{" "}
-                <span className="text-primary-500">*</span>
-              </FormLabel>
-              <FormControl>
-                <Checkbox
-                  className="scale-150"
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-              </FormControl>
+            <FormItem className="w-full  gap-5">
+              <div className="flex items-center justify-between">
+                <FormLabel className="paragraph-semibold text-dark400_light800">
+                  Do you have a drug license?{" "}
+                  <span className="text-primary-500">*</span>
+                </FormLabel>
+                <FormControl>
+                  <CustomRadioGroup
+                    value={String(field.value)}
+                    onChange={field.onChange}
+                    options={[
+                      { label: "Yes", value: "true" },
+                      { label: "No", value: "false" },
+                    ]}
+                    name="availability"
+                  />
+                </FormControl>
+              </div>
               {/* <FormDescription className="body-regular text-light-500 mt-2.5">
                 Be specific and imagine you&apos;re asking a question to another
                 person.
@@ -205,19 +216,24 @@ const QueryForm = ({ session }: { session: any }) => {
           control={form.control}
           name="gst"
           render={({ field }) => (
-            <FormItem className=" flex w-full items-center justify-between gap-5">
-              <FormLabel className="paragraph-semibold text-dark400_light800">
-                Do you have a GST number?{" "}
-                <span className="text-primary-500">*</span>
-              </FormLabel>
-              <FormControl>
-                <Checkbox
-                  className="scale-150"
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-              </FormControl>
-
+            <FormItem className="  w-full  gap-5">
+              <div className="flex items-center justify-between">
+                <FormLabel className="paragraph-semibold text-dark400_light800">
+                  Do you have a GST number?{" "}
+                  <span className="text-primary-500">*</span>
+                </FormLabel>
+                <FormControl>
+                  <CustomRadioGroup
+                    value={String(field.value)}
+                    onChange={field.onChange}
+                    options={[
+                      { label: "Yes", value: "true" },
+                      { label: "No", value: "false" },
+                    ]}
+                    name="availability"
+                  />
+                </FormControl>
+              </div>
               <FormMessage />
             </FormItem>
           )}
@@ -227,19 +243,24 @@ const QueryForm = ({ session }: { session: any }) => {
           control={form.control}
           name="wholesaler"
           render={({ field }) => (
-            <FormItem className=" flex w-full items-center justify-between gap-5">
-              <FormLabel className="paragraph-semibold text-dark400_light800">
-                Are you a wholesaler?{" "}
-                <span className="text-primary-500">*</span>
-              </FormLabel>
-              <FormControl>
-                <Checkbox
-                  className="scale-150"
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-              </FormControl>
-
+            <FormItem className=" w-full gap-5">
+              <div className="flex items-center justify-between">
+                <FormLabel className="paragraph-semibold text-dark400_light800">
+                  Are you a wholesaler?{" "}
+                  <span className="text-primary-500">*</span>
+                </FormLabel>
+                <FormControl>
+                  <CustomRadioGroup
+                    value={String(field.value)}
+                    onChange={field.onChange}
+                    options={[
+                      { label: "Yes", value: "true" },
+                      { label: "No", value: "false" },
+                    ]}
+                    name="availability"
+                  />
+                </FormControl>
+              </div>
               <FormMessage />
             </FormItem>
           )}
@@ -251,7 +272,7 @@ const QueryForm = ({ session }: { session: any }) => {
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
               <FormLabel className="paragraph-semibold text-dark400_light800">
-                products <span className="text-primary-500">*</span>
+                Products <span className="text-primary-500">*</span>
               </FormLabel>
               <FormControl>
                 <div>
