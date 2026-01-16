@@ -4,11 +4,7 @@ import { Error, FilterQuery } from "mongoose";
 
 import action from "../handlers/action";
 import handleError from "../handlers/error";
-import {
-  AskQuerySchema,
-  EditQuerySchema,
-  PaginatedSearchParamsSchema,
-} from "../validations";
+import { EditQuerySchema, PaginatedSearchParamsSchema } from "../validations";
 import ejs from "ejs";
 import path from "path";
 
@@ -36,7 +32,6 @@ export async function createQuery(
 
   const validationResult = await action({
     params,
-    schema: AskQuerySchema,
     // authorize: true,
   });
   if (validationResult instanceof Error) {
